@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm py-3 sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4 d-flex align-items-center" routerLink="/map">
+      <i class="bi bi-car-front-fill fs-2 me-2"></i>
+      CarRental<span class="text-warning">Hub</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-4 me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/map" routerLinkActive="active font-weight-bold border-bottom border-warning border-3 pb-1">
+            <i class="bi bi-map-fill me-1"></i> Explore Map
+          </a>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item me-2" *ngIf="!isLoggedIn">
+            <a class="nav-link btn btn-outline-light px-4 rounded-pill border-0 fw-semibold" routerLink="/login">
+              <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </a>
+          </li>
+          <li class="nav-item" *ngIf="!isLoggedIn">
+            <a class="nav-link btn btn-warning text-dark px-4 rounded-pill fw-bold shadow-sm" routerLink="/register">
+              Sign Up Free
+            </a>
+          </li>
+
+          <li class="nav-item me-2" *ngIf="isLoggedIn && userRole === 'ADMIN'">
+            <a class="nav-link px-3" routerLink="/profile" routerLinkActive="active text-warning fw-bold">
+              <i class="bi bi-briefcase-fill me-1"></i> Owner Dashboard
+            </a>
+          </li>
+          <li class="nav-item me-2" *ngIf="isLoggedIn && userRole !== 'ADMIN'">
+            <a class="nav-link px-3" routerLink="/profile" routerLinkActive="active text-warning fw-bold">
+              <i class="bi bi-person-circle me-1"></i> Profile & Rentals
+            </a>
+          </li>
+          <li class="nav-item border-start border-light border-opacity-25 ps-3 ms-2 mt-1 mt-lg-0" *ngIf="isLoggedIn">
+            <a class="nav-link text-white-50 hover-white" href="#" (click)="logout()">
+              <i class="bi bi-box-arrow-right me-1"></i> Logout
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,44 @@
+<div class="container my-5">
+  <div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-8 col-lg-5">
+      <div class="card shadow-lg border-0 rounded-lg overflow-hidden">
+        <div class="card-header bg-primary text-white text-center py-4 border-0">
+          <h2 class="fw-bold mb-0"><i class="bi bi-box-arrow-in-right me-2"></i>Welcome Back</h2>
+          <p class="mb-0 fw-light mt-1 text-white-50">Log in to manage your rentals and fleet</p>
+        </div>
+        <div class="card-body p-5 bg-white">
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="needs-validation">
+            <div class="form-floating mb-4">
+              <input type="email" id="email" class="form-control" formControlName="email" placeholder="name@example.com" [ngClass]="{'is-invalid': loginForm.get('email')?.invalid && loginForm.get('email')?.touched}">
+              <label for="email"><i class="bi bi-envelope text-muted me-2"></i>Email address</label>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input type="password" id="password" class="form-control" formControlName="password" placeholder="Password" [ngClass]="{'is-invalid': loginForm.get('password')?.invalid && loginForm.get('password')?.touched}">
+              <label for="password"><i class="bi bi-lock text-muted me-2"></i>Password</label>
+              <div class="invalid-feedback">Password is required.</div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rememberMe">
+                <label class="form-check-label text-muted" for="rememberMe">Remember me</label>
+              </div>
+              <a href="#" class="text-primary text-decoration-none small fw-bold">Forgot password?</a>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm fw-bold" [disabled]="loginForm.invalid">
+                Sign In
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer bg-light py-3 border-0 text-center">
+          <p class="mb-0 text-muted">Don't have an account? <a routerLink="/register" class="text-primary text-decoration-none fw-bold ms-1">Create one here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

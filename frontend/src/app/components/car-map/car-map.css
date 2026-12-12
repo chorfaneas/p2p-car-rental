@@ -1,0 +1,4 @@
+/* Fix leafet missing icon issue */
+#map {
+    z-index: 1;
+}

@@ -1,0 +1,43 @@
+<div class="container my-5">
+  <div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-8 col-lg-5">
+      <div class="card shadow-lg border-0 rounded-lg overflow-hidden">
+        <div class="card-header bg-success text-white text-center py-4 border-0">
+          <h2 class="fw-bold mb-0"><i class="bi bi-person-plus-fill me-2"></i>Join Us</h2>
+          <p class="mb-0 fw-light mt-1 text-white-50">Create an account to start renting or hosting</p>
+        </div>
+        <div class="card-body p-5 bg-white">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="needs-validation">
+            <div class="form-floating mb-4">
+              <input type="text" id="name" class="form-control" formControlName="name" placeholder="John Doe" [ngClass]="{'is-invalid': registerForm.get('name')?.invalid && registerForm.get('name')?.touched}">
+              <label for="name"><i class="bi bi-person text-muted me-2"></i>Full Name</label>
+              <div class="invalid-feedback">Name is required.</div>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input type="email" id="email" class="form-control" formControlName="email" placeholder="name@example.com" [ngClass]="{'is-invalid': registerForm.get('email')?.invalid && registerForm.get('email')?.touched}">
+              <label for="email"><i class="bi bi-envelope text-muted me-2"></i>Email address</label>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input type="password" id="password" class="form-control" formControlName="password" placeholder="Password" [ngClass]="{'is-invalid': registerForm.get('password')?.invalid && registerForm.get('password')?.touched}">
+              <label for="password"><i class="bi bi-lock text-muted me-2"></i>Password</label>
+              <div class="invalid-feedback">Password is required.</div>
+            </div>
+
+
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm fw-bold" [disabled]="registerForm.invalid">
+                Create Account
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer bg-light py-3 border-0 text-center">
+          <p class="mb-0 text-muted">Already have an account? <a routerLink="/login" class="text-success text-decoration-none fw-bold ms-1">Log in here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
