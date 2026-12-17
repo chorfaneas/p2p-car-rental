@@ -27,9 +27,10 @@ profile and reviews, with route guards for authenticated and role-restricted pag
 Node.js, Express, Sequelize, MySQL, JWT, bcrypt, Multer; Angular, TypeScript, Leaflet.
 
 ## Installation
-Tested with Node.js 22 and MySQL 8.
+The team's original setup used Node.js 22.17 and MySQL 8.0.45.
 
-1. Database: import `database/db_dump.sql` (e.g. MySQL Workbench → Data Import/Restore).
+1. Database: create an empty schema named `car_rental`, then import `database/db_dump.sql` into it
+   (e.g. MySQL Workbench → Data Import/Restore). The dump has no `CREATE DATABASE` statement.
 2. Backend:
    ```bash
    cd backend
@@ -43,3 +44,33 @@ Tested with Node.js 22 and MySQL 8.
    npm install
    npx ng serve            # http://localhost:4200
    ```
+
+## How to test
+This procedure has **not** been run since the access-control changes: they were checked only against
+the API with an in-memory SQLite database, not with MySQL and the Angular app. Expected results
+below follow from the code, not from a recorded run.
+
+Setup:
+1. Start MySQL 8, create the `car_rental` schema and import `database/db_dump.sql` (see Installation).
+   It creates the `users`, `cars`, `rentals` and `reviews` tables with sample rows.
+2. In `backend/.env` set `DB_USER`, `DB_PASS` and a `JWT_SECRET`, then run `npm run dev` in `backend/`.
+   The console should print `Database connected` and `Server running on port 5000`.
+3. Run `npx ng serve` in `frontend/` and open http://localhost:4200 (it redirects to `/map`).
+
+Manual end-to-end steps:
+1. Register two accounts (A and B) at `/register`. The sample users in the dump have unknown
+   passwords, so use new accounts.
+2. Log in as A, open the profile and add a car with a photo, setting its location by dragging the
+   marker on the profile's map.
+3. Log out, log in as B, open the car from `/map`, pick dates and request a rental.
+4. Request the same car again for overlapping dates: the request should be refused.
+5. Log in as A: the request appears under pending rentals; approve it.
+6. As B, leave a review for the car and check it appears on the car's page.
+7. Access checks: without logging in, `GET http://localhost:5000/users` should return 401; as B,
+   `PUT http://localhost:5000/cars/<A's car id>` should return 403.
+
+Known gaps:
+- The dump has no `payments` table and the backend never calls `sequelize.sync()`, so the
+  `/payments` endpoints will fail until that table is created.
+- The dump's table names are lowercase (`users`), while Sequelize looks for `Users`. This works on
+  Windows and macOS MySQL (case-insensitive table names by default) but not on a default Linux install.
