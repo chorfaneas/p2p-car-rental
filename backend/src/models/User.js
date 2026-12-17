@@ -9,6 +9,18 @@ const User = sequelize.define("User", {
   role: { type: DataTypes.ENUM("ADMIN", "USER"), defaultValue: "USER" },
   age: { type: DataTypes.INTEGER, allowNull: true },
   drivingExperienceYears: { type: DataTypes.INTEGER, allowNull: true },
+}, {
+  // Queries (including users joined into rentals) leave out the password hash by default;
+  // login asks for it explicitly with User.scope("withPassword").
+  defaultScope: { attributes: { exclude: ["password"] } },
+  scopes: { withPassword: { attributes: { include: ["password"] } } },
 });
+
+// Never send the password hash in API responses, e.g. the instance returned by create().
+User.prototype.toJSON = function () {
+  const values = { ...this.get() };
+  delete values.password;
+  return values;
+};
 
 module.exports = User;

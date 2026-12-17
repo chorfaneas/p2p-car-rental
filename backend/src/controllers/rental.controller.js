@@ -1,9 +1,21 @@
 const rentalService = require("../services/rental.service");
 
+// A rental concerns the renter and the owner of the rented car.
+function isRenter(req, rental) {
+  return rental.UserId === req.user.id;
+}
+function isCarOwner(req, rental) {
+  return rental.Car && rental.Car.UserId === req.user.id;
+}
+function isAdmin(req) {
+  return req.user.role === "ADMIN";
+}
+
 class RentalController {
   async create(req, res) {
     try {
-      const rental = await rentalService.createRental(req.body);
+      // The renter is always the logged-in user, whatever the request body says.
+      const rental = await rentalService.createRental({ ...req.body, UserId: req.user.id });
       res.status(201).json(rental);
     } catch (err) {
       res.status(400).json({ error: err.message });
@@ -12,11 +24,16 @@ class RentalController {
 
   async getAll(req, res) {
     const rentals = await rentalService.getAll();
-    res.json(rentals);
+    // Admins see every rental; others only rentals they made or that involve their cars.
+    res.json(isAdmin(req) ? rentals : rentals.filter(r => isRenter(req, r) || isCarOwner(req, r)));
   }
 
   async getById(req, res) {
     const rental = await rentalService.getById(req.params.id);
+    if (!rental) return res.status(404).json({ message: "Rental not found" });
+    if (!isAdmin(req) && !isRenter(req, rental) && !isCarOwner(req, rental)) {
+      return res.status(403).json({ message: "Forbidden" });
+    }
     res.json(rental);
   }
 
@@ -30,6 +47,11 @@ class RentalController {
   }
 
   async update(req, res) {
+    const existing = await rentalService.getById(req.params.id);
+    if (!existing) return res.status(404).json({ message: "Rental not found" });
+    if (!isAdmin(req) && !isCarOwner(req, existing)) {
+      return res.status(403).json({ message: "Forbidden" });
+    }
     const rental = await rentalService.completeRental(req.params.id);
     res.json(rental);
   }
@@ -72,6 +94,11 @@ class RentalController {
   }
 
   async delete(req, res) {
+    const existing = await rentalService.getById(req.params.id);
+    if (!existing) return res.status(404).json({ message: "Rental not found" });
+    if (!isAdmin(req) && !isRenter(req, existing)) {
+      return res.status(403).json({ message: "Forbidden" });
+    }
     await rentalService.delete(req.params.id);
     res.json({ message: "Deleted" });
   }

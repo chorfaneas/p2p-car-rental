@@ -14,6 +14,15 @@ profile and reviews, with route guards for authenticated and role-restricted pag
 
 `database/db_dump.sql` contains the MySQL schema with two test accounts.
 
+## Access rules (API)
+- Public: register, login, list and view cars, a car's rentals (availability) and reviews.
+- Logged-in users: create cars and rentals (the renter is taken from the token), post reviews and payments.
+- Own data only: a user can read, update or delete only their own account; a car can be changed or
+  deleted only by its owner; a rental is visible to its renter and the car's owner, and is completed
+  by the car's owner.
+- Admins: list users and payments, and manage any of the above.
+- Password hashes are never returned by the API.
+
 ## Technologies
 Node.js, Express, Sequelize, MySQL, JWT, bcrypt, Multer; Angular, TypeScript, Leaflet.
 

@@ -8,11 +8,11 @@ const auth = require("../middleware/auth.middleware");
 router.get("/pending", auth(["ADMIN", "USER"]), controller.getPending);
 router.put("/:id/approve", auth(["ADMIN", "USER"]), controller.approve);
 router.put("/:id/reject", auth(["ADMIN", "USER"]), controller.reject);
-router.post("/", controller.create);
-router.get("/", controller.getAll);
+router.post("/", auth(), controller.create);
+router.get("/", auth(), controller.getAll);
 router.get("/car/:carId", controller.getByCarId);
-router.get("/:id", controller.getById);
-router.put("/:id", controller.update);
-router.delete("/:id", controller.delete);
+router.get("/:id", auth(), controller.getById);
+router.put("/:id", auth(), controller.update);
+router.delete("/:id", auth(), controller.delete);
 
 module.exports = router;

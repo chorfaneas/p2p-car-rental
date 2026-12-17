@@ -1,5 +1,10 @@
 const userService = require("../services/user.service");
 
+// A user may read or change only their own account, unless they are an admin.
+function isSelfOrAdmin(req) {
+  return req.user.role === "ADMIN" || String(req.user.id) === String(req.params.id);
+}
+
 class UserController {
   async create(req, res) {
     try {
@@ -31,16 +36,19 @@ class UserController {
   }
 
   async getById(req, res) {
+    if (!isSelfOrAdmin(req)) return res.status(403).json({ message: "Forbidden" });
     const user = await userService.getById(req.params.id);
     res.json(user);
   }
 
   async update(req, res) {
+    if (!isSelfOrAdmin(req)) return res.status(403).json({ message: "Forbidden" });
     const user = await userService.update(req.params.id, req.body);
     res.json(user);
   }
 
   async delete(req, res) {
+    if (!isSelfOrAdmin(req)) return res.status(403).json({ message: "Forbidden" });
     await userService.delete(req.params.id);
     res.json({ message: "User deleted" });
   }

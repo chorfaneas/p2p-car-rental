@@ -14,7 +14,7 @@ class UserRepository {
   }
 
   async findByEmail(email) {
-    return User.findOne({ where: { email } });
+    return User.scope("withPassword").findOne({ where: { email } });
   }
 
   async update(id, data) {

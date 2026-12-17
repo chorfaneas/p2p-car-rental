@@ -7,9 +7,9 @@ const auth = require("../middleware/auth.middleware");
 router.put("/profile", auth(), controller.updateProfile);
 router.post("/", controller.create);
 router.post("/login", controller.login);
-router.get("/", controller.getAll);
-router.get("/:id", controller.getById);
-router.put("/:id", controller.update);
-router.delete("/:id", controller.delete);
+router.get("/", auth(["ADMIN"]), controller.getAll);
+router.get("/:id", auth(), controller.getById);
+router.put("/:id", auth(), controller.update);
+router.delete("/:id", auth(), controller.delete);
 
 module.exports = router;

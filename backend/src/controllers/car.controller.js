@@ -1,5 +1,19 @@
 const carService = require("../services/car.service");
 
+// Only the car's owner or an admin may change or delete it.
+async function canModifyCar(req, res) {
+  const car = await carService.getById(req.params.id);
+  if (!car) {
+    res.status(404).json({ message: "Car not found" });
+    return false;
+  }
+  if (req.user.role !== "ADMIN" && car.UserId !== req.user.id) {
+    res.status(403).json({ message: "Forbidden" });
+    return false;
+  }
+  return true;
+}
+
 class CarController {
   async create(req, res) {
     const carData = { ...req.body, UserId: req.user.id };
@@ -23,11 +37,14 @@ class CarController {
   }
 
   async update(req, res) {
-    const car = await carService.update(req.params.id, req.body);
+    if (!(await canModifyCar(req, res))) return;
+    const { UserId, ...changes } = req.body; // ownership cannot be reassigned through this route
+    const car = await carService.update(req.params.id, changes);
     res.json(car);
   }
 
   async delete(req, res) {
+    if (!(await canModifyCar(req, res))) return;
     await carService.delete(req.params.id);
     res.json({ message: "Car deleted" });
   }
