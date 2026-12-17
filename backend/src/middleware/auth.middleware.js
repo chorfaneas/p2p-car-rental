@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const { JWT_SECRET } = require("../config/env");
 
 const auth = (roles = []) => {
   return (req, res, next) => {
@@ -6,7 +7,7 @@ const auth = (roles = []) => {
       const token = req.headers.authorization?.split(" ")[1];
       if (!token) return res.status(401).json({ message: "Unauthorized" });
 
-      const decoded = jwt.verify(token, process.env.JWT_SECRET);
+      const decoded = jwt.verify(token, JWT_SECRET);
       req.user = decoded;
 
       if (roles.length && !roles.includes(decoded.role)) {

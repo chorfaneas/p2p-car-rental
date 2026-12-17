@@ -1,3 +1,4 @@
+require("./src/config/env"); // stops here with a clear message if a required variable is missing
 const app = require("./src/app");
 const { sequelize } = require("./src/models");
 

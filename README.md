@@ -14,6 +14,21 @@ profile and reviews, with route guards for authenticated and role-restricted pag
 
 `database/db_dump.sql` contains the MySQL schema with two test accounts.
 
+## Configuration
+`backend/.env` (git-ignored; copy it from `backend/.env.example`). There are no default values: the
+server stops at startup and lists any missing variable.
+
+| Variable | Required | What it is |
+|---|---|---|
+| `DB_HOST` | yes | MySQL host, e.g. `localhost` |
+| `DB_NAME` | yes | Schema name, e.g. `car_rental` |
+| `DB_USER` | yes | MySQL user |
+| `DB_PASS` | yes (may be empty) | Password of that MySQL user |
+| `JWT_SECRET` | yes | Any long random string; used to sign login tokens |
+
+The app uses no Google sign-in and sends no e-mail, so it needs no Google or Gmail credentials.
+The API always listens on port 5000.
+
 ## Access rules (API)
 - Public: register, login, list and view cars, a car's rentals (availability) and reviews.
 - Logged-in users: create cars and rentals (the renter is taken from the token), post reviews and payments.
