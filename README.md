@@ -1,7 +1,7 @@
 # Peer-to-Peer Car Rental
 
 Coursework for the MSc in *Advanced Informatics and Computing Systems – Software Development and Artificial Intelligence* (track: *Artificial Intelligence and Smart Software Applications*), Department of Informatics, University of Piraeus. Course: **Special Topics in Software Engineering** (object-oriented development with UML
-following Agile/Scrum). Team project.
+following Agile/Scrum). Team project: the code includes work by other team members. Repository maintained by Christos Orfaneas.
 
 ## Purpose
 A car-sharing web application where users list cars and rent them from each other.
