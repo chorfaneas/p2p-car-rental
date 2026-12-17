@@ -8,7 +8,9 @@ function isSelfOrAdmin(req) {
 class UserController {
   async create(req, res) {
     try {
-      const user = await userService.create(req.body);
+      // New accounts are always regular users; the role cannot be chosen at registration.
+      const { role, ...data } = req.body;
+      const user = await userService.create(data);
       res.status(201).json(user);
     } catch (err) {
       res.status(400).json({ error: err.message });
